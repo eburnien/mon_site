@@ -1,0 +1,12 @@
+{% extends 'mes_documents/base.html' %}
+
+{% block title %}Télécharger un document{% endblock %}
+
+{% block content %}
+    <h1>Télécharger un nouveau document</h1>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Télécharger</button>
+    </form>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends 'mes_documents/base.html' %}
+
+{% block title %}{{ article.titre }}{% endblock %}
+
+{% block content %}
+    <a href="{% url 'liste_articles_blog' %}">Retour à la liste des articles</a>
+    
+    <h1>{{ article.titre }}</h1>
+    <p>Publié le {{ article.date_publication }}</p>
+    <div>
+        {{ article.contenu|linebreaks }}
+    </div>
+{% endblock %}

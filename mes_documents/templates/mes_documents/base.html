@@ -1,0 +1,41 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Mon Site Personnel{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'mes_documents/style.css' %}">
+    {% block head_extra %}
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-XXXXXXXXXX');
+    </script>
+
+    {% endblock %}
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="{% url 'accueil' %}">Accueil</a> |
+            <a href="{% url 'liste_articles_blog' %}">Blog</a> |
+            <a href="{% url 'liste_documents' %}">Documents</a>|
+            <a href="/admin/">Admin</a>
+        </nav>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Mon Site Personnel</p>
+    </footer>
+
+    {% block scripts %}{% endblock %}
+</body>
+</html>

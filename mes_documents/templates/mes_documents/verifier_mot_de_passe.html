@@ -1,0 +1,19 @@
+{% extends 'mes_documents/base.html' %}
+
+{% block title %}Accès au document{% endblock %}
+
+{% block content %}
+    <h1>Accès au document : {{ document.titre }}</h1>
+    <p>Ce document est protégé par un mot de passe.</p>
+
+    {% if erreur %}
+        <p style="color: red;">{{ erreur }}</p>
+    {% endif %}
+
+    <form method="post" action="{% url 'document_protege' pk=document.pk %}">
+        {% csrf_token %}
+        <label for="id_mot_de_passe">Mot de passe :</label>
+        <input type="password" id="id_mot_de_passe" name="mot_de_passe">
+        <button type="submit">Accéder</button>
+    </form>
+{% endblock %}

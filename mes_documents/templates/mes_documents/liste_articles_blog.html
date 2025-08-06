@@ -1,0 +1,21 @@
+{% extends 'mes_documents/base.html' %}
+
+{% block title %}Blog - Liste des articles{% endblock %}
+
+{% block content %}
+    <h1>Bienvenue sur mon blog !</h1>
+    
+    {% if articles %}
+        <ul>
+        {% for article in articles %}
+            <li>
+                <h2><a href="{% url 'detail_article_blog' slug=article.slug %}">{{ article.titre }}</a></h2>
+                <p>Publié le {{ article.date_publication }}</p>
+                <p>{{ article.contenu|truncatewords:30 }}...</p>
+            </li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>Aucun article de blog n'est encore publié.</p>
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,46 @@
+/* Définition du style général pour toute la page */
+body {
+    font-family: Arial, sans-serif; /* Change la police d'écriture */
+    line-height: 1.6; /* Augmente l'espacement entre les lignes */
+    margin: 20px; /* Ajoute une marge de 20 pixels tout autour du contenu */
+    background-color: #f4f4f4; /* Définit une couleur de fond gris clair */
+    color: #333; /* Définit la couleur du texte en gris foncé */
+}
+
+/* Style des titres de premier niveau */
+h1 {
+    color: #6d0819; /* Couleur des titres */
+    border-bottom: 2px solid #3498db; /* Ajoute une ligne bleue en dessous */
+    padding-bottom: 10px; /* Ajoute un peu d'espace sous la ligne */
+}
+
+/* Style des titres de second niveau */
+h2 {
+    color: #34495e; /* Une autre nuance de gris pour les sous-titres */
+}
+
+/* Style des liens */
+a {
+    color: #3498db; /* Couleur des liens en bleu */
+    text-decoration: none; /* Enlève le soulignement des liens */
+}
+
+/* Style des liens au survol de la souris */
+a:hover {
+    text-decoration: underline; /* Réajoute le soulignement au survol */
+}
+
+/* Style des listes à puces */
+ul {
+    list-style-type: none; /* Enlève les puces des listes */
+    padding: 0; /* Enlève la marge intérieure */
+}
+
+/* Style des éléments de liste */
+li {
+    background-color: #fff; /* Fond blanc pour chaque élément */
+    border: 1px solid #ddd; /* Ajoute une bordure légère */
+    margin-bottom: 10px; /* Espace entre les éléments de liste */
+    padding: 15px; /* Marge intérieure */
+    border-radius: 5px; /* Coins légèrement arrondis */
+}

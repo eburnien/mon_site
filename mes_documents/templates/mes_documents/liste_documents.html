@@ -1,0 +1,41 @@
+{% extends 'mes_documents/base.html' %}
+
+{% block title %}Mes documents{% endblock %}
+
+{% block content %}
+    <h1>Mes documents</h1>
+
+    <div class="navigation-categories">
+        <span>Catégories :</span>
+        <a href="{% url 'liste_documents' %}" class="{% if not categorie_selectionnee %}active{% endif %}">Toutes</a>
+        {% for cat in categories %}
+            <a href="{% url 'liste_documents' %}?categorie={{ cat.slug }}" class="{% if categorie_selectionnee == cat.slug %}active{% endif %}">{{ cat.nom }}</a>
+        {% endfor %}
+    </div>
+
+    <form method="get" action="{% url 'liste_documents' %}">
+        <input type="text" name="q" placeholder="Rechercher des documents..." value="{{ query|default_if_none:'' }}">
+        <button type="submit">Rechercher</button>
+    </form>
+    
+    <br>
+    
+    {% if documents %}
+        <ul>
+        {% for document in documents %}
+            <li>
+                <h2><a href="{% url 'document_protege' pk=document.pk %}">{{ document.titre }}</a></h2>
+                {% if document.categorie %}
+                    <p>Catégorie : {{ document.categorie.nom }}</p>
+                {% endif %}
+                {% if document.description %}
+                    <p>{{ document.description }}</p>
+                {% endif %}
+                <p>Ajouté le {{ document.date_ajout }}</p>
+            </li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>Aucun document n'a été trouvé.</p>
+    {% endif %}
+{% endblock %}
